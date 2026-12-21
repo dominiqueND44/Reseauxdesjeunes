@@ -1,0 +1,2 @@
+# Scripts shell : toujours en fins de ligne Unix (exécutés sur le serveur Linux)
+*.sh text eol=lf

@@ -1,0 +1,330 @@
+{
+  "brandTag": "Youth Network",
+  "skip": "Skip to content",
+  "menu": "Menu",
+  "close": "Close",
+  "search": "Search",
+  "language": "Language",
+  "engage": "Get involved",
+  "backToTop": "Back to top",
+  "readMore": "Read more",
+  "seeAll": "See all",
+  "seeProject": "See the project",
+  "seeRegion": "See the region",
+  "focalPoint": "Focal point",
+  "projects": "projects",
+  "toProvide": "To be provided",
+  "send": "Send",
+  "sending": "Sending...",
+  "subscribe": "Subscribe",
+  "emailPlaceholder": "Your email address",
+  "required": "Required field",
+  "formError": "Sending failed. Please try again.",
+  "footer": {
+    "quickLinks": "Quick links",
+    "contact": "Contact",
+    "follow": "Follow us",
+    "help": "Need help?",
+    "rights": "All rights reserved.",
+    "legal": "Legal notice",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "terms": "Terms of use"
+  },
+  "form": {
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Your idea in a few lines"
+  },
+  "map": {
+    "hint": "Click a region to discover the Network's work there.",
+    "choose": "Choose a region"
+  },
+  "placeholder": {
+    "back": "Back to home"
+  },
+  "notFound": "This page does not exist or has been moved.",
+  "projectsLabel": "Projects",
+  "newWindow": "new window",
+  "breadcrumb": "Breadcrumb",
+  "nav": {
+    "home": "Home",
+    "network": "The Network",
+    "actions": "Our work",
+    "news": "News",
+    "engage": "Get involved",
+    "resources": "Resources"
+  },
+  "status": {
+    "loading": "Loading",
+    "empty": "Nothing here yet.",
+    "errorTitle": "This content could not be loaded",
+    "errorText": "Please check your internet connection and try again.",
+    "timeout": "The server is taking too long to respond. Please try again in a moment.",
+    "retry": "Try again"
+  },
+  "forms": {
+    "invalid": "Please correct the highlighted fields.",
+    "tooMany": "Too many submissions, please try again in a minute.",
+    "offline": "The server is not responding. Please check your connection and try again.",
+    "required": "This field is required."
+  },
+  "newsPage": {
+    "filterCategory": "Filter by category",
+    "allCategories": "All",
+    "region": "Region",
+    "allRegions": "All regions",
+    "count_one": "{{count}} article",
+    "count_other": "{{count}} articles",
+    "empty": "No news published yet.",
+    "emptyFiltered": "No news matches these filters.",
+    "reset": "Clear filters",
+    "categories": {
+      "terrain": "Field",
+      "plaidoyer": "Advocacy",
+      "formations": "Training",
+      "evenements": "Events",
+      "communiques": "Press releases",
+      "portraits": "Portraits"
+    }
+  },
+  "releases": {
+    "title": "Press releases",
+    "empty": "No press release published yet."
+  },
+  "article": {
+    "relatedProject": "Related project",
+    "share": "Share this article",
+    "shareOn": "Share on {{network}}",
+    "copy": "Copy link",
+    "copied": "Link copied to the clipboard.",
+    "more": "Read also",
+    "back": "All news",
+    "moreText": "More news from the Network, in the field, across the 14 regions."
+  },
+  "socialPage": {
+    "filter": "Filter by network",
+    "all": "All",
+    "empty": "No posts yet.",
+    "seeAll": "All posts",
+    "live": "Posts updated automatically from our social media.",
+    "openOn": "view the post on {{network}}"
+  },
+  "domainsPage": {
+    "title": "Areas of work",
+    "eyebrow": "Area of work",
+    "empty": "No area of work published yet.",
+    "noDescription": "A detailed presentation of this area will be published soon.",
+    "back": "All areas of work"
+  },
+  "projectsPage": {
+    "currentTitle": "Current projects",
+    "doneTitle": "Completed projects",
+    "emptyCurrent": "No current project published yet.",
+    "emptyDone": "No completed project published yet."
+  },
+  "project": {
+    "facts": "At a glance",
+    "donor": "Donor",
+    "zone": "Area",
+    "period": "Period",
+    "fromTo": "From {{start}} to {{end}}",
+    "since": "Since {{date}}",
+    "until": "Until {{date}}",
+    "regions": "Regions",
+    "description": "The project",
+    "target": "Target group",
+    "results": "Results",
+    "noDetails": "A detailed description of this project will be published soon.",
+    "back": "All projects",
+    "status": {
+      "en-cours": "Ongoing",
+      "realise": "Completed"
+    }
+  },
+  "presence": {
+    "title": "National presence",
+    "listEyebrow": "Regional units",
+    "listTitle": "Regions and their focal points",
+    "projectsCount_one": "{{count}} project",
+    "projectsCount_other": "{{count}} projects",
+    "listText": "Each regional unit is led by a focal point, the Network's link with young people and communities."
+  },
+  "region": {
+    "eyebrow": "Region",
+    "about": "About",
+    "seo": "The Youth Network's work in the {{name}} region.",
+    "noDescription": "A presentation of the {{name}} regional unit will be published soon.",
+    "projects": "Projects in {{name}}",
+    "news": "News from {{name}}",
+    "noProjects": "No project published for this region yet.",
+    "noNews": "No news published for this region yet.",
+    "projectsText": "The projects the Network runs in the {{name}} region.",
+    "newsText": "The Network's latest activities in {{name}}."
+  },
+  "partnersPage": {
+    "empty": "No partner published yet.",
+    "visit": "Visit website",
+    "ctaTitle": "Does your organisation want to work with us?",
+    "ctaText": "Join the Network's partners: sign up your organisation in a few minutes and the team will get back to you.",
+    "ctaButton": "Become a partner"
+  },
+  "contactPage": {
+    "title": "Contact",
+    "details": "Our contact details",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "whatsapp": "Message us on WhatsApp"
+  },
+  "help": {
+    "exit": "Quick exit",
+    "exitHint": "This button immediately leaves this site and opens a neutral page. Shortcut: press Escape twice."
+  },
+  "notFoundPage": {
+    "title": "Page not found",
+    "news": "See the news"
+  },
+  "theme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
+  "policies": {
+    "title": "Our policies",
+    "eyebrow": "Network policy",
+    "empty": "No policy published yet.",
+    "updated": "Updated on {{date}}",
+    "download": "Download the document",
+    "noBody": "The full text of this policy will be published soon.",
+    "back": "All our policies"
+  },
+  "team": {
+    "empty": "The organisation chart will be published soon.",
+    "more": "View profile",
+    "noBio": "A profile of this member will be published soon.",
+    "lead": "Head",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "reset": "Fit to page",
+    "collapse": "Collapse this branch",
+    "expand": "Expand this branch",
+    "hidden_one": "{{count}} level collapsed",
+    "hidden_other": "{{count}} levels collapsed",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "hint": "Click a person to see their profile. Drag to explore the chart.",
+    "pyramid": "The Network's bodies, from top to base"
+  },
+  "focal": {
+    "eyebrow": "Focal points",
+    "title": "Our regional focal points",
+    "text": "In each region, a focal point leads the Network's unit and liaises with communities and local authorities.",
+    "empty": "The focal points will be presented soon.",
+    "of": "Focal point for {{region}}"
+  },
+  "events": {
+    "title": "Events",
+    "period": "Period",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "emptyUpcoming": "No upcoming events yet.",
+    "emptyPast": "No past events.",
+    "date": "Date",
+    "time": "Time",
+    "place": "Place",
+    "register": "Register",
+    "back": "All events"
+  },
+  "associations": {
+    "empty": "No association published yet.",
+    "emptyRegion": "No association published in this region."
+  },
+  "documents": {
+    "filter": "Filter by type",
+    "all": "All",
+    "download": "Download",
+    "empty": "No document published yet.",
+    "emptyType": "No document of this type.",
+    "types": {
+      "rapport": "Reports",
+      "guide": "Guides",
+      "etude": "Studies",
+      "outil": "Toolkits",
+      "presse": "Press",
+      "autre": "Other"
+    }
+  },
+  "photos": {
+    "title": "Photos",
+    "count_one": "{{count}} photo",
+    "count_other": "{{count}} photos",
+    "empty": "No album published yet.",
+    "emptyAlbum": "This album has no photos yet.",
+    "viewer": "Photo viewer",
+    "enlarge": "Enlarge photo",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "back": "All albums"
+  },
+  "videos": {
+    "empty": "No video published yet.",
+    "play": "Play video",
+    "player": "Video player"
+  },
+  "press": {
+    "coverage": "Press coverage",
+    "kits": "Press documents",
+    "contact": "Press contact",
+    "empty": "No press article published yet.",
+    "read": "Read the article",
+    "noContact": "Write to us from the Contact page for any press enquiry."
+  },
+  "membership": {
+    "formTitle": "Partner sign-up",
+    "required": "Fields marked with an asterisk (*) are required.",
+    "noRegion": "Choose a region",
+    "consent": "I agree that the Network may use this information to process my request.",
+    "organization": "Organisation name",
+    "organizationType": "Type of organisation",
+    "organizationTypes": {
+      "ong": "NGO / association",
+      "institution": "Public institution",
+      "bailleur": "Donor / foundation",
+      "entreprise": "Company",
+      "media": "Media",
+      "autre": "Other"
+    },
+    "chooseType": "Choose a type",
+    "organizationWebsite": "Website",
+    "contactName": "Contact person",
+    "partnerMessage": "Your partnership proposal",
+    "partnerMessageHint": "Areas of collaboration, geographical area, type of support considered...",
+    "partnerSuccess": "Thank you! Your partnership proposal has been sent. The Network's team will get back to you shortly.",
+    "again": "Make another sign-up"
+  },
+  "searchPage": {
+    "label": "Search the site",
+    "placeholder": "News, project, document...",
+    "hint": "Type at least two characters.",
+    "count_one": "{{count}} result for “{{q}}”",
+    "count_other": "{{count}} results for “{{q}}”",
+    "empty": "No results for “{{q}}”. Try another word.",
+    "types": {
+      "news": "News",
+      "project": "Project",
+      "domain": "Area of work",
+      "policy": "Policy",
+      "page": "Page",
+      "document": "Document",
+      "event": "Event"
+    }
+  },
+  "engagePage": {
+    "partnerPoints": [
+      "Co-design projects with young people",
+      "Support the Network's work in all 14 regions",
+      "Gain shared visibility"
+    ]
+  }
+}

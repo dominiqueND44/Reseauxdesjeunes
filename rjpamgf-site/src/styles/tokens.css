@@ -1,0 +1,110 @@
+/* Charte RJPAMGF/ME
+   Palette volontairement réduite, tirée du logo :
+   - vert : couleur dominante (fonds forts, titres, actions principales)
+   - jaune : accent (mise en valeur, boutons sur fond vert, chiffres)
+   - rouge : réservé à l'essentiel (S'engager, Besoin d'aide)
+   + neutres légèrement teintés de vert. */
+:root {
+  /* Vert du logo et ses nuances */
+  /* Vert du logo (#1e6e3c) et ses nuances : même teinte, plus foncée pour les fonds et les dégradés */
+  --green: #1e6e3c;
+  --green-700: #176133;
+  --green-800: #14522b;
+  --green-900: #104424;
+  --green-950: #0d361c;
+  /* Fonds clairs : le même vert, très éclairci */
+  --green-100: #d5ecdd;
+  --green-50: #f0f8f3;
+
+  /* Jaune du logo */
+  --yellow: #ebe54e;
+  --yellow-300: #ebe54e;
+
+  /* Rouge du logo */
+  --red: #e7182e;
+  --red-700: #e7182e;
+
+  /* Neutres */
+  --paper: #ffffff;
+  --mist: #f4f6f1;
+  --ink: #0e1a12;
+  --ink-soft: #4a5a4f;
+  --ink-mute: #7b887f;
+  --line: #e2e8e2;
+  --line-dark: rgba(255, 255, 255, 0.14);
+
+  /* Typographie */
+  --font-title: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.6rem, 1.25rem + 1.4vw, 2.4rem);
+  --fs-2xl: clamp(2rem, 1.35rem + 2.5vw, 3.4rem);
+
+  /* Espacements */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: clamp(4.5rem, 3rem + 5vw, 7.5rem);
+
+  /* Formes */
+  --radius-sm: 6px;
+  --radius: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.22);
+  --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.35);
+
+  --container: 1240px;
+  --topbar-h: 42px;
+  --header-h: 82px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Rôles (changent avec le thème) */
+  --heading: var(--green-900);
+  --accent-text: var(--green);
+  --header-bg: rgba(255, 255, 255, 0.97);
+  --surface-strong: #ffffff;
+  --map-halo: rgba(255, 255, 255, 0.85);
+  --danger-bg: rgba(231, 24, 46, 0.08);
+  --danger-text: var(--red-700);
+
+  color-scheme: light;
+}
+
+/* Mode sombre : choisi avec le bouton de l'en-tête, ou par défaut selon le réglage du téléphone / ordinateur.
+   Les fonds vert profond (bandeaux, sections foncées, pied de page) restent identiques. */
+:root[data-theme="dark"] {
+  --paper: #0b140e;
+  --mist: #101c14;
+  --ink: #e4ece6;
+  --ink-soft: #b4c2b8;
+  --ink-mute: #8e9c93;
+  --line: rgba(255, 255, 255, 0.12);
+  --green-50: rgba(30, 110, 60, 0.3);
+  --green-100: rgba(30, 110, 60, 0.55);
+
+  --heading: #f1f6f2;
+  --accent-text: #74d394;
+  --header-bg: rgba(11, 20, 14, 0.95);
+  --surface-strong: #15241a;
+  --map-halo: rgba(11, 20, 14, 0.85);
+  --danger-bg: rgba(231, 24, 46, 0.16);
+  --danger-text: #ff9aa2;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+
+  color-scheme: dark;
+}

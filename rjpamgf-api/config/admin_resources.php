@@ -1,0 +1,478 @@
+<?php
+
+use App\Models\Album;
+use App\Models\Association;
+use App\Models\Document;
+use App\Models\Domain;
+use App\Models\Event;
+use App\Models\News;
+use App\Models\Partner;
+use App\Models\Policy;
+use App\Models\PressArticle;
+use App\Models\Project;
+use App\Models\Region;
+use App\Models\SocialPost;
+use App\Models\TeamGroup;
+use App\Models\TeamMember;
+use App\Models\Video;
+
+/*
+ * Contenus gérés dans l'administration avec le formulaire générique.
+ * Champs : mêmes types que config/blocks.php, plus
+ *  select (options = tableau ou clé de config), checkbox, date, url, email, slug,
+ *  belongs_to (source: regions|projects), belongs_to_many (source + relation).
+ * 'consent' => true sur une image : case obligatoire « accord des personnes photographiées ».
+ */
+
+$all = ['admin', 'communication', 'redacteur', 'point_focal', 'traducteur'];
+$editors = ['admin', 'communication', 'redacteur', 'traducteur'];
+$comm = ['admin', 'communication'];
+$commWriters = ['admin', 'communication', 'redacteur'];
+
+return [
+
+    'news' => [
+        'model' => News::class,
+        'nav' => 'Actualités',
+        'icon' => 'news',
+        'label' => 'Actualités',
+        'singular' => 'une actualité',
+        'roles' => $all,
+        'order' => ['date', 'desc'],
+        'sortable' => false,
+        'title_field' => 'title',
+        'public_path' => 'actualites/{slug}',
+        'columns' => [
+            ['field' => 'title', 'label' => 'Titre', 'type' => 'trans'],
+            ['field' => 'date', 'label' => 'Date', 'type' => 'date'],
+            ['field' => 'category', 'label' => 'Catégorie', 'type' => 'select', 'options' => 'rjpamgf.news_categories'],
+            ['field' => 'region.name', 'label' => 'Région', 'type' => 'text'],
+            ['field' => 'status', 'label' => 'Statut', 'type' => 'status'],
+        ],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Titre', 'required' => true],
+            ['name' => 'slug', 'type' => 'slug', 'label' => 'Adresse (slug)', 'help' => 'Laisser vide : créée à partir du titre.'],
+            ['name' => 'date', 'type' => 'date', 'label' => 'Date de publication', 'required' => true, 'help' => 'Une date future programme la publication.'],
+            ['name' => 'category', 'type' => 'select', 'label' => 'Catégorie', 'options' => 'rjpamgf.news_categories', 'required' => true],
+            ['name' => 'region_id', 'type' => 'belongs_to', 'label' => 'Région', 'source' => 'regions'],
+            ['name' => 'project_id', 'type' => 'belongs_to', 'label' => 'Projet lié', 'source' => 'projects'],
+            ['name' => 'excerpt', 'type' => 'trans_area', 'label' => 'Résumé (cartes et partage)'],
+            ['name' => 'body', 'type' => 'trans_area', 'label' => "Texte de l'article", 'rows' => 14],
+            ['name' => 'image', 'type' => 'image', 'label' => 'Image à la une', 'consent' => true],
+            ['name' => 'tone', 'type' => 'select', 'label' => 'Couleur du visuel provisoire (sans image)', 'options' => 'rjpamgf.tones', 'required' => true],
+            ['name' => 'status', 'type' => 'select', 'label' => 'Statut', 'options' => 'rjpamgf.news_statuses', 'required' => true],
+        ],
+    ],
+
+    'projects' => [
+        'model' => Project::class,
+        'nav' => 'Nos actions',
+        'icon' => 'folder',
+        'label' => 'Projets',
+        'singular' => 'un projet',
+        'roles' => $editors,
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'title_field' => 'title',
+        'public_path' => 'nos-actions/projets/{slug}',
+        'columns' => [
+            ['field' => 'title', 'label' => 'Projet', 'type' => 'trans'],
+            ['field' => 'donor', 'label' => 'Bailleur', 'type' => 'text'],
+            ['field' => 'status', 'label' => 'Statut', 'type' => 'select', 'options' => 'rjpamgf.project_statuses'],
+            ['field' => 'featured', 'label' => 'À la une', 'type' => 'bool'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Nom du projet', 'required' => true],
+            ['name' => 'slug', 'type' => 'slug', 'label' => 'Adresse (slug)', 'help' => 'Laisser vide : créée à partir du nom.'],
+            ['name' => 'donor', 'type' => 'text', 'label' => 'Bailleur'],
+            ['name' => 'status', 'type' => 'select', 'label' => 'Statut', 'options' => 'rjpamgf.project_statuses', 'required' => true],
+            ['name' => 'zone', 'type' => 'text', 'label' => "Zone d'intervention (texte affiché)"],
+            ['name' => 'regions', 'type' => 'belongs_to_many', 'label' => 'Régions concernées (carte)', 'source' => 'regions'],
+            ['name' => 'start_date', 'type' => 'date', 'label' => 'Début'],
+            ['name' => 'end_date', 'type' => 'date', 'label' => 'Fin'],
+            ['name' => 'summary', 'type' => 'trans_area', 'label' => 'Résumé (carte)'],
+            ['name' => 'description', 'type' => 'trans_area', 'label' => 'Description', 'rows' => 10],
+            ['name' => 'target', 'type' => 'trans_area', 'label' => 'Public visé'],
+            ['name' => 'results', 'type' => 'trans_area', 'label' => 'Résultats'],
+            ['name' => 'image', 'type' => 'image', 'label' => 'Photo', 'consent' => true],
+            ['name' => 'tone', 'type' => 'select', 'label' => 'Couleur du visuel provisoire', 'options' => 'rjpamgf.tones', 'required' => true],
+            ['name' => 'featured', 'type' => 'checkbox', 'label' => "À la une sur l'accueil"],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'domains' => [
+        'model' => Domain::class,
+        'nav' => 'Nos actions',
+        'icon' => 'layers',
+        'label' => "Domaines d'intervention",
+        'singular' => 'un domaine',
+        'roles' => $editors,
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'title_field' => 'title',
+        'public_path' => 'nos-actions/domaines/{slug}',
+        'columns' => [
+            ['field' => 'title', 'label' => 'Domaine', 'type' => 'trans'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Nom du domaine', 'required' => true],
+            ['name' => 'slug', 'type' => 'slug', 'label' => 'Adresse (slug)', 'help' => 'Laisser vide : créée à partir du nom.'],
+            ['name' => 'description', 'type' => 'trans_area', 'label' => 'Description', 'rows' => 8],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'regions' => [
+        'model' => Region::class,
+        'nav' => 'Le Réseau',
+        'icon' => 'map',
+        'label' => 'Régions et points focaux',
+        'singular' => 'une région',
+        'roles' => ['admin', 'communication', 'traducteur'],
+        'order' => ['name', 'asc'],
+        'sortable' => false,
+        'creatable' => false,
+        'deletable' => false,
+        'title_field' => 'name',
+        'public_path' => 'le-reseau/presence-nationale/{slug}',
+        'columns' => [
+            ['field' => 'name', 'label' => 'Région', 'type' => 'text'],
+            ['field' => 'focal_point', 'label' => 'Point focal', 'type' => 'text'],
+            ['field' => 'focal_phone', 'label' => 'Téléphone', 'type' => 'text'],
+        ],
+        'fields' => [
+            ['name' => 'name', 'type' => 'text', 'label' => 'Région', 'readonly' => true],
+            ['name' => 'focal_point', 'type' => 'text', 'label' => 'Nom du point focal'],
+            ['name' => 'focal_phone', 'type' => 'text', 'label' => 'Téléphone du point focal'],
+            ['name' => 'focal_email', 'type' => 'email', 'label' => 'E-mail du point focal'],
+            ['name' => 'description', 'type' => 'trans_area', 'label' => "Présentation de l'action dans la région", 'rows' => 8],
+            ['name' => 'focal_photo', 'type' => 'image', 'label' => 'Photo du point focal', 'help' => "Avec l'accord de la personne."],
+            ['name' => 'focal_bio', 'type' => 'trans_area', 'label' => 'Présentation du point focal'],
+            ['name' => 'focal_show_contact', 'type' => 'checkbox', 'label' => "Afficher le téléphone et l'e-mail sur le site"],
+        ],
+    ],
+
+    'policies' => [
+        'model' => Policy::class,
+        'nav' => 'Le Réseau',
+        'icon' => 'shield',
+        'label' => 'Nos politiques',
+        'singular' => 'une politique',
+        'roles' => ['admin', 'communication'],
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'title_field' => 'title',
+        'public_path' => 'le-reseau/nos-politiques/{slug}',
+        'columns' => [
+            ['field' => 'title', 'label' => 'Politique', 'type' => 'trans'],
+            ['field' => 'file', 'label' => 'PDF', 'type' => 'bool'],
+            ['field' => 'updated_at', 'label' => 'Mise à jour', 'type' => 'date'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Titre', 'required' => true],
+            ['name' => 'slug', 'type' => 'slug', 'label' => 'Adresse (slug)', 'help' => 'Laisser vide : créée à partir du titre.'],
+            ['name' => 'icon', 'type' => 'icon', 'label' => 'Icône', 'required' => true],
+            ['name' => 'summary', 'type' => 'trans_area', 'label' => 'Résumé (carte)'],
+            ['name' => 'body', 'type' => 'trans_area', 'label' => 'Texte complet', 'rows' => 14, 'help' => 'Laissez une ligne vide entre deux paragraphes.'],
+            ['name' => 'file', 'type' => 'file', 'label' => 'Document PDF'],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'team_groups' => [
+        'model' => TeamGroup::class,
+        'nav' => 'Le Réseau',
+        'icon' => 'layers',
+        'label' => 'Organigramme : niveaux',
+        'singular' => 'un niveau',
+        'roles' => ['admin', 'communication'],
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'tree' => true,
+        'title_field' => 'title',
+        'with' => ['parent'],
+        'lead' => "Chaque niveau est rattaché à un niveau supérieur : le site dessine l'arbre avec des traits, du plus haut au plus bas. Les flèches règlent l'ordre entre niveaux d'un même parent (de gauche à droite).",
+        'columns' => [
+            ['field' => 'title', 'label' => 'Niveau', 'type' => 'trans'],
+            ['field' => 'parent.title', 'label' => 'Rattaché à', 'type' => 'trans_text'],
+            ['field' => 'members_count', 'label' => 'Membres', 'type' => 'text'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'counts' => ['members'],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Nom du niveau', 'required' => true, 'help' => 'Ex. Présidence, Bureau exécutif, Commission communication.'],
+            ['name' => 'parent_id', 'type' => 'belongs_to', 'label' => 'Rattaché à (niveau supérieur)', 'source' => 'team_groups', 'help' => "Laisser « Aucun » pour le sommet de l'organigramme. Plusieurs niveaux rattachés au même parent s'affichent côte à côte."],
+            ['name' => 'slug', 'type' => 'slug', 'label' => 'Adresse (slug)', 'help' => 'Laisser vide : créée à partir du nom.'],
+            ['name' => 'description', 'type' => 'trans_area', 'label' => 'Description'],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'team_members' => [
+        'model' => TeamMember::class,
+        'nav' => 'Le Réseau',
+        'icon' => 'people',
+        'label' => 'Organigramme : membres',
+        'singular' => 'un membre',
+        'roles' => ['admin', 'communication'],
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'sort_scope' => 'team_group_id',
+        'sort_scope_model' => TeamGroup::class,
+        'lead' => 'Membres rangés par niveau. Les flèches règlent le rang dans le niveau : le premier est affiché en premier.',
+        'title_field' => 'name',
+        'with' => ['group'],
+        'columns' => [
+            ['field' => 'name', 'label' => 'Nom', 'type' => 'text'],
+            ['field' => 'photo', 'label' => 'Photo', 'type' => 'image'],
+            ['field' => 'role', 'label' => 'Rôle', 'type' => 'trans_text'],
+            ['field' => 'group.title', 'label' => 'Niveau', 'type' => 'trans_text'],
+            ['field' => 'is_lead', 'label' => 'Responsable', 'type' => 'bool'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'name', 'type' => 'text', 'label' => 'Nom complet', 'required' => true],
+            ['name' => 'team_group_id', 'type' => 'belongs_to', 'label' => "Niveau de l'organigramme", 'source' => 'team_groups', 'required' => true],
+            ['name' => 'role', 'type' => 'trans', 'label' => 'Rôle', 'required' => true],
+            ['name' => 'is_lead', 'type' => 'checkbox', 'label' => 'Responsable du niveau', 'help' => 'Mis en avant en haut de son niveau, relié par un trait aux autres membres.'],
+            ['name' => 'photo', 'type' => 'image', 'label' => 'Photo', 'help' => "Photo carrée, au moins 400 x 400 px, avec l'accord de la personne."],
+            ['name' => 'bio', 'type' => 'trans_area', 'label' => 'Présentation'],
+            ['name' => 'email', 'type' => 'email', 'label' => 'E-mail (affiché sur le site)'],
+            ['name' => 'linkedin', 'type' => 'url', 'label' => 'Profil LinkedIn'],
+            ['name' => 'region_slug', 'type' => 'select', 'label' => 'Région', 'options' => 'rjpamgf.regions'],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'partners' => [
+        'model' => Partner::class,
+        'nav' => 'Le Réseau',
+        'icon' => 'handshake',
+        'label' => 'Partenaires',
+        'singular' => 'un partenaire',
+        'roles' => ['admin', 'communication'],
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'title_field' => 'name',
+        'columns' => [
+            ['field' => 'logo', 'label' => 'Logo', 'type' => 'image'],
+            ['field' => 'name', 'label' => 'Nom', 'type' => 'text'],
+            ['field' => 'url', 'label' => 'Site', 'type' => 'text'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'name', 'type' => 'text', 'label' => 'Nom', 'required' => true],
+            ['name' => 'logo', 'type' => 'image', 'label' => 'Logo'],
+            ['name' => 'url', 'type' => 'url', 'label' => 'Site internet'],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'social_posts' => [
+        'model' => SocialPost::class,
+        'nav' => 'Actualités',
+        'icon' => 'share',
+        'label' => 'Publications sociales',
+        'singular' => 'une publication',
+        'roles' => ['admin', 'communication', 'traducteur'],
+        'order' => ['date', 'desc'],
+        'sortable' => false,
+        'title_field' => 'text',
+        'columns' => [
+            ['field' => 'network', 'label' => 'Réseau', 'type' => 'select', 'options' => 'rjpamgf.post_networks'],
+            ['field' => 'date', 'label' => 'Date', 'type' => 'date'],
+            ['field' => 'text', 'label' => 'Texte', 'type' => 'trans'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'network', 'type' => 'select', 'label' => 'Réseau', 'options' => 'rjpamgf.post_networks', 'required' => true],
+            ['name' => 'date', 'type' => 'date', 'label' => 'Date', 'required' => true],
+            ['name' => 'text', 'type' => 'trans_area', 'label' => 'Texte', 'required' => true],
+            ['name' => 'url', 'type' => 'url', 'label' => 'Lien vers la publication'],
+            ['name' => 'image', 'type' => 'image', 'label' => 'Image', 'consent' => true],
+            ['name' => 'tone', 'type' => 'select', 'label' => 'Couleur du visuel provisoire', 'options' => 'rjpamgf.tones', 'required' => true],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'associations' => [
+        'model' => Association::class,
+        'nav' => 'Le Réseau',
+        'icon' => 'people',
+        'label' => 'Associations membres',
+        'singular' => 'une association',
+        'roles' => $comm,
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'title_field' => 'name',
+        'columns' => [
+            ['field' => 'name', 'label' => 'Association', 'type' => 'text'],
+            ['field' => 'logo', 'label' => 'Logo', 'type' => 'image'],
+            ['field' => 'region_slug', 'label' => 'Région', 'type' => 'select', 'options' => 'rjpamgf.regions'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'name', 'type' => 'text', 'label' => 'Nom', 'required' => true],
+            ['name' => 'slug', 'type' => 'slug', 'label' => 'Adresse (slug)', 'help' => 'Laisser vide : créée à partir du nom.'],
+            ['name' => 'logo', 'type' => 'image', 'label' => 'Logo'],
+            ['name' => 'region_slug', 'type' => 'select', 'label' => 'Région', 'options' => 'rjpamgf.regions'],
+            ['name' => 'description', 'type' => 'trans_area', 'label' => 'Présentation'],
+            ['name' => 'url', 'type' => 'url', 'label' => 'Site internet ou page'],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'events' => [
+        'model' => Event::class,
+        'nav' => 'Actualités',
+        'icon' => 'calendar',
+        'label' => 'Agenda',
+        'singular' => 'un événement',
+        'roles' => $commWriters,
+        'order' => ['start_date', 'desc'],
+        'sortable' => false,
+        'title_field' => 'title',
+        'public_path' => 'actualites/agenda/{slug}',
+        'columns' => [
+            ['field' => 'title', 'label' => 'Événement', 'type' => 'trans'],
+            ['field' => 'start_date', 'label' => 'Date', 'type' => 'date'],
+            ['field' => 'place', 'label' => 'Lieu', 'type' => 'text'],
+            ['field' => 'status', 'label' => 'Statut', 'type' => 'select', 'options' => 'rjpamgf.event_statuses'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Titre', 'required' => true],
+            ['name' => 'slug', 'type' => 'slug', 'label' => 'Adresse (slug)', 'help' => 'Laisser vide : créée à partir du titre.'],
+            ['name' => 'start_date', 'type' => 'date', 'label' => 'Date de début', 'required' => true],
+            ['name' => 'end_date', 'type' => 'date', 'label' => 'Date de fin', 'help' => 'Facultatif, pour un événement sur plusieurs jours.'],
+            ['name' => 'time', 'type' => 'text', 'label' => 'Horaire', 'help' => 'Ex. 9 h - 13 h'],
+            ['name' => 'place', 'type' => 'text', 'label' => 'Lieu'],
+            ['name' => 'region_slug', 'type' => 'select', 'label' => 'Région', 'options' => 'rjpamgf.regions'],
+            ['name' => 'summary', 'type' => 'trans_area', 'label' => 'Résumé (carte)'],
+            ['name' => 'body', 'type' => 'trans_area', 'label' => 'Description complète', 'rows' => 10],
+            ['name' => 'image', 'type' => 'image', 'label' => 'Image', 'consent' => true],
+            ['name' => 'tone', 'type' => 'select', 'label' => 'Couleur du visuel provisoire (sans image)', 'options' => 'rjpamgf.tones', 'required' => true, 'default' => 'green'],
+            ['name' => 'registration_url', 'type' => 'url', 'label' => "Lien d'inscription"],
+            ['name' => 'status', 'type' => 'select', 'label' => 'Statut', 'options' => 'rjpamgf.event_statuses', 'required' => true, 'default' => 'published'],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'documents' => [
+        'model' => Document::class,
+        'nav' => 'Ressources',
+        'icon' => 'book',
+        'label' => 'Documents',
+        'singular' => 'un document',
+        'roles' => $commWriters,
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'title_field' => 'title',
+        'columns' => [
+            ['field' => 'title', 'label' => 'Document', 'type' => 'trans'],
+            ['field' => 'type', 'label' => 'Type', 'type' => 'select', 'options' => 'rjpamgf.document_types'],
+            ['field' => 'date', 'label' => 'Date', 'type' => 'date'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Titre', 'required' => true],
+            ['name' => 'slug', 'type' => 'slug', 'label' => 'Adresse (slug)', 'help' => 'Laisser vide : créée à partir du titre.'],
+            ['name' => 'type', 'type' => 'select', 'label' => 'Type', 'options' => 'rjpamgf.document_types', 'required' => true, 'default' => 'rapport'],
+            ['name' => 'date', 'type' => 'date', 'label' => 'Date de parution'],
+            ['name' => 'summary', 'type' => 'trans_area', 'label' => 'Résumé'],
+            ['name' => 'file', 'type' => 'file', 'label' => 'Document PDF', 'required' => true, 'max_mb' => 20],
+            ['name' => 'cover', 'type' => 'image', 'label' => 'Couverture'],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'albums' => [
+        'model' => Album::class,
+        'nav' => 'Ressources',
+        'icon' => 'image',
+        'label' => 'Photos (albums)',
+        'singular' => 'un album',
+        'roles' => $commWriters,
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'title_field' => 'title',
+        'public_path' => 'ressources/photos/{slug}',
+        'columns' => [
+            ['field' => 'title', 'label' => 'Album', 'type' => 'trans'],
+            ['field' => 'cover', 'label' => 'Couverture', 'type' => 'image'],
+            ['field' => 'date', 'label' => 'Date', 'type' => 'date'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Titre', 'required' => true],
+            ['name' => 'slug', 'type' => 'slug', 'label' => 'Adresse (slug)', 'help' => 'Laisser vide : créée à partir du titre.'],
+            ['name' => 'date', 'type' => 'date', 'label' => 'Date'],
+            ['name' => 'description', 'type' => 'trans_area', 'label' => 'Description'],
+            ['name' => 'cover', 'type' => 'image', 'label' => 'Couverture', 'consent' => true, 'help' => "Sans couverture, le site affiche la première photo de l'album."],
+            ['name' => 'photos', 'type' => 'repeater', 'label' => 'Photos', 'min' => 0, 'max' => 60, 'fields' => [
+                ['name' => 'image', 'type' => 'image', 'label' => 'Photo', 'required' => true, 'consent' => true],
+                ['name' => 'caption', 'type' => 'trans', 'label' => 'Légende'],
+            ]],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'videos' => [
+        'model' => Video::class,
+        'nav' => 'Ressources',
+        'icon' => 'eye',
+        'label' => 'Vidéos',
+        'singular' => 'une vidéo',
+        // Au moins une source : fichier téléversé ou lien
+        'require_one' => ['fields' => ['file', 'url'], 'message' => 'Téléversez un fichier vidéo ou indiquez un lien YouTube / Vimeo.'],
+        'roles' => $commWriters,
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'title_field' => 'title',
+        'columns' => [
+            ['field' => 'title', 'label' => 'Vidéo', 'type' => 'trans'],
+            ['field' => 'date', 'label' => 'Date', 'type' => 'date'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Titre', 'required' => true],
+            ['name' => 'file', 'type' => 'video', 'label' => 'Fichier vidéo', 'max_mb' => 200,
+                'help' => 'Téléversez la vidéo depuis votre ordinateur, ou indiquez un lien YouTube / Vimeo ci-dessous. Si les deux sont remplis, le fichier est utilisé.'],
+            ['name' => 'url', 'type' => 'url', 'label' => 'Ou lien YouTube ou Vimeo', 'video' => true],
+            ['name' => 'poster', 'type' => 'image', 'label' => 'Image d\'aperçu (facultative)',
+                'help' => 'Affichée avant la lecture d\'une vidéo téléversée. Sans image, la première image de la vidéo est utilisée.'],
+            ['name' => 'date', 'type' => 'date', 'label' => 'Date'],
+            ['name' => 'description', 'type' => 'trans_area', 'label' => 'Description'],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+
+    'press_articles' => [
+        'model' => PressArticle::class,
+        'nav' => 'Ressources',
+        'icon' => 'megaphone',
+        'label' => 'Revue de presse',
+        'singular' => 'un article',
+        'roles' => $comm,
+        'order' => ['position', 'asc'],
+        'sortable' => true,
+        'title_field' => 'title',
+        'columns' => [
+            ['field' => 'title', 'label' => 'Article', 'type' => 'trans'],
+            ['field' => 'media', 'label' => 'Média', 'type' => 'text'],
+            ['field' => 'date', 'label' => 'Date', 'type' => 'date'],
+            ['field' => 'visible', 'label' => 'Visible', 'type' => 'bool'],
+        ],
+        'fields' => [
+            ['name' => 'title', 'type' => 'trans', 'label' => 'Titre', 'required' => true],
+            ['name' => 'media', 'type' => 'text', 'label' => 'Média', 'help' => 'Ex. Le Soleil'],
+            ['name' => 'date', 'type' => 'date', 'label' => 'Date de parution'],
+            ['name' => 'url', 'type' => 'url', 'label' => "Lien vers l'article", 'required' => true],
+            ['name' => 'visible', 'type' => 'checkbox', 'label' => 'Visible sur le site', 'default' => true],
+        ],
+    ],
+];

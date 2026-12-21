@@ -1,0 +1,47 @@
+/* =========================================================
+   MODE SOMBRE : ajustements ponctuels
+   L'essentiel passe par les tokens (tokens.css) ; ici, seulement
+   les éléments qui gardent un fond clair ou jaune dans les deux modes.
+   ========================================================= */
+
+/* Bande jaune de la lettre d'information : texte vert foncé, champ blanc */
+[data-theme="dark"] .newsletter h2,
+[data-theme="dark"] .newsletter__done {
+  color: var(--green-900);
+}
+[data-theme="dark"] .newsletter__form input {
+  color: #0e1a12;
+}
+[data-theme="dark"] .newsletter__form input::placeholder {
+  color: #5b6b60;
+}
+
+/* Logos : posés sur une plaque blanche pour rester lisibles */
+[data-theme="dark"] .site-header__brand img {
+  background: #fff;
+  border-radius: 8px;
+  padding: 3px 5px;
+}
+[data-theme="dark"] .partner-tile__logo img,
+[data-theme="dark"] .partners__item img {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+}
+
+/* Carte des régions : frontières de la couleur du fond */
+[data-theme="dark"] .map__region {
+  stroke: var(--paper);
+}
+[data-theme="dark"] .map__region:hover,
+[data-theme="dark"] .map__region:focus-visible {
+  fill: rgba(30, 110, 60, 0.75);
+}
+[data-theme="dark"] .map__label.is-active {
+  fill: var(--green-950);
+}
+
+/* Bordure de l'état d'erreur */
+[data-theme="dark"] .state--error {
+  border-color: rgba(231, 24, 46, 0.4);
+}

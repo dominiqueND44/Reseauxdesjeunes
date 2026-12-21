@@ -1,0 +1,9 @@
+# Documents sources reçus (PDF, archives, images) : contenus déjà importés dans le site,
+# certains contiennent des coordonnées personnelles. Ne pas versionner.
+/*.pdf
+/*.zip
+/*.png
+
+# Divers
+.DS_Store
+Thumbs.db

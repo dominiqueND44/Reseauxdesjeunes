@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#104424" />
+    <script>
+      /* Applique le thème (clair / sombre) avant l'affichage pour éviter un flash */
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem("rjpamgf-theme");
+        } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <title>RJPAMGF/ME - Réseau des Jeunes pour la Promotion de l'Abandon des MGF et des Mariages d'Enfants</title>
+    <meta name="description" content="Avec les Jeunes, pour un Sénégal sans mariage d'enfants, ni MGF. Réseau présent dans les 14 régions du Sénégal." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RJPAMGF/ME" />
+    <meta property="og:title" content="RJPAMGF/ME" />
+    <meta property="og:description" content="Avec les Jeunes, pour un Sénégal sans mariage d'enfants, ni MGF. Réseau présent dans les 14 régions du Sénégal." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

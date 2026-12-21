@@ -1,0 +1,330 @@
+{
+  "brandTag": "Réseau des Jeunes",
+  "skip": "Aller au contenu",
+  "menu": "Menu",
+  "close": "Fermer",
+  "search": "Rechercher",
+  "language": "Langue",
+  "engage": "S'engager",
+  "backToTop": "Remonter en haut de la page",
+  "readMore": "Lire plus",
+  "seeAll": "Tout voir",
+  "seeProject": "Voir le projet",
+  "seeRegion": "Voir la région",
+  "focalPoint": "Point focal",
+  "projects": "projets",
+  "toProvide": "À renseigner",
+  "send": "Envoyer",
+  "sending": "Envoi...",
+  "subscribe": "S'inscrire",
+  "emailPlaceholder": "Votre adresse e-mail",
+  "required": "Champ obligatoire",
+  "formError": "L'envoi a échoué. Merci de réessayer.",
+  "footer": {
+    "quickLinks": "Liens rapides",
+    "contact": "Contact",
+    "follow": "Suivez-nous",
+    "help": "Besoin d'aide ?",
+    "rights": "Tous droits réservés.",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité",
+    "cookies": "Cookies",
+    "terms": "Conditions d'utilisation"
+  },
+  "form": {
+    "name": "Nom complet",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "message": "Votre idée en quelques lignes"
+  },
+  "map": {
+    "hint": "Cliquez sur une région pour découvrir l'action du Réseau.",
+    "choose": "Choisissez une région"
+  },
+  "placeholder": {
+    "back": "Retour à l'accueil"
+  },
+  "notFound": "Cette page n'existe pas ou a été déplacée.",
+  "projectsLabel": "Projets",
+  "newWindow": "nouvelle fenêtre",
+  "breadcrumb": "Fil d'Ariane",
+  "nav": {
+    "home": "Accueil",
+    "network": "Le Réseau",
+    "actions": "Nos actions",
+    "news": "Actualités",
+    "engage": "S'engager",
+    "resources": "Ressources"
+  },
+  "status": {
+    "loading": "Chargement en cours",
+    "empty": "Aucun contenu pour le moment.",
+    "errorTitle": "Le contenu n'a pas pu être chargé",
+    "errorText": "Vérifiez votre connexion internet puis réessayez.",
+    "timeout": "Le serveur met trop de temps à répondre. Merci de réessayer dans un instant.",
+    "retry": "Réessayer"
+  },
+  "forms": {
+    "invalid": "Merci de corriger les champs indiqués.",
+    "tooMany": "Trop d'envois, réessayez dans une minute.",
+    "offline": "Le serveur ne répond pas. Vérifiez votre connexion puis réessayez.",
+    "required": "Ce champ est obligatoire."
+  },
+  "newsPage": {
+    "filterCategory": "Filtrer par catégorie",
+    "allCategories": "Toutes",
+    "region": "Région",
+    "allRegions": "Toutes les régions",
+    "count_one": "{{count}} actualité",
+    "count_other": "{{count}} actualités",
+    "empty": "Aucune actualité publiée pour le moment.",
+    "emptyFiltered": "Aucune actualité ne correspond à ces filtres.",
+    "reset": "Effacer les filtres",
+    "categories": {
+      "terrain": "Terrain",
+      "plaidoyer": "Plaidoyer",
+      "formations": "Formations",
+      "evenements": "Événements",
+      "communiques": "Communiqués",
+      "portraits": "Portraits"
+    }
+  },
+  "releases": {
+    "title": "Communiqués",
+    "empty": "Aucun communiqué publié pour le moment."
+  },
+  "article": {
+    "relatedProject": "Projet lié",
+    "share": "Partager cet article",
+    "shareOn": "Partager sur {{network}}",
+    "copy": "Copier le lien",
+    "copied": "Lien copié dans le presse-papiers.",
+    "more": "À lire aussi",
+    "back": "Toutes les actualités",
+    "moreText": "D'autres nouvelles du Réseau, sur le terrain, dans les 14 régions."
+  },
+  "socialPage": {
+    "filter": "Filtrer par réseau",
+    "all": "Tous",
+    "empty": "Aucune publication pour le moment.",
+    "seeAll": "Toutes les publications",
+    "live": "Publications mises à jour automatiquement depuis nos réseaux sociaux.",
+    "openOn": "voir la publication sur {{network}}"
+  },
+  "domainsPage": {
+    "title": "Domaines d'intervention",
+    "eyebrow": "Domaine d'intervention",
+    "empty": "Aucun domaine d'intervention publié pour le moment.",
+    "noDescription": "La présentation détaillée de ce domaine sera publiée prochainement.",
+    "back": "Tous les domaines"
+  },
+  "projectsPage": {
+    "currentTitle": "Projets en cours",
+    "doneTitle": "Projets réalisés",
+    "emptyCurrent": "Aucun projet en cours publié pour le moment.",
+    "emptyDone": "Aucun projet réalisé publié pour le moment."
+  },
+  "project": {
+    "facts": "En bref",
+    "donor": "Bailleur",
+    "zone": "Zone d'intervention",
+    "period": "Période",
+    "fromTo": "De {{start}} à {{end}}",
+    "since": "Depuis {{date}}",
+    "until": "Jusqu'à {{date}}",
+    "regions": "Régions",
+    "description": "Le projet",
+    "target": "Public visé",
+    "results": "Résultats",
+    "noDetails": "La fiche détaillée de ce projet sera publiée prochainement.",
+    "back": "Tous les projets",
+    "status": {
+      "en-cours": "En cours",
+      "realise": "Réalisé"
+    }
+  },
+  "presence": {
+    "title": "Présence nationale",
+    "listEyebrow": "Cellules régionales",
+    "listTitle": "Les régions et leurs points focaux",
+    "projectsCount_one": "{{count}} projet",
+    "projectsCount_other": "{{count}} projets",
+    "listText": "Chaque cellule régionale est animée par un point focal, relais du Réseau auprès des jeunes et des communautés."
+  },
+  "region": {
+    "eyebrow": "Région",
+    "about": "Présentation",
+    "seo": "L'action du Réseau des Jeunes dans la région de {{name}}.",
+    "noDescription": "La présentation de la cellule régionale de {{name}} sera publiée prochainement.",
+    "projects": "Projets à {{name}}",
+    "news": "Actualités de {{name}}",
+    "noProjects": "Aucun projet publié pour cette région pour le moment.",
+    "noNews": "Aucune actualité publiée pour cette région pour le moment.",
+    "projectsText": "Les projets que le Réseau mène dans la région de {{name}}.",
+    "newsText": "Les dernières activités du Réseau à {{name}}."
+  },
+  "partnersPage": {
+    "empty": "Aucun partenaire publié pour le moment.",
+    "visit": "Voir le site",
+    "ctaTitle": "Votre structure veut agir avec nous ?",
+    "ctaText": "Rejoignez les partenaires du Réseau : inscrivez votre organisation en quelques minutes, l'équipe vous recontacte.",
+    "ctaButton": "Devenir partenaire"
+  },
+  "contactPage": {
+    "title": "Contact",
+    "details": "Nos coordonnées",
+    "address": "Adresse",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "whatsapp": "Écrire sur WhatsApp"
+  },
+  "help": {
+    "exit": "Sortie rapide",
+    "exitHint": "Ce bouton quitte immédiatement ce site et ouvre une page neutre. Raccourci : appuyez deux fois sur Échap."
+  },
+  "notFoundPage": {
+    "title": "Page introuvable",
+    "news": "Voir les actualités"
+  },
+  "theme": {
+    "toDark": "Passer en mode sombre",
+    "toLight": "Passer en mode clair"
+  },
+  "policies": {
+    "title": "Nos politiques",
+    "eyebrow": "Politique du Réseau",
+    "empty": "Aucune politique publiée pour le moment.",
+    "updated": "Mise à jour le {{date}}",
+    "download": "Télécharger le document",
+    "noBody": "Le texte complet de cette politique sera publié prochainement.",
+    "back": "Toutes nos politiques"
+  },
+  "team": {
+    "empty": "L'organigramme sera publié prochainement.",
+    "more": "Voir la fiche",
+    "noBio": "La présentation de ce membre sera publiée prochainement.",
+    "lead": "Responsable",
+    "zoomIn": "Agrandir",
+    "zoomOut": "Réduire",
+    "reset": "Ajuster à la page",
+    "collapse": "Replier cette branche",
+    "expand": "Déplier cette branche",
+    "hidden_one": "{{count}} niveau replié",
+    "hidden_other": "{{count}} niveaux repliés",
+    "members_one": "{{count}} membre",
+    "members_other": "{{count}} membres",
+    "hint": "Cliquez sur une personne pour voir sa fiche. Faites glisser pour parcourir l'organigramme.",
+    "pyramid": "Les instances du Réseau, du sommet à la base"
+  },
+  "focal": {
+    "eyebrow": "Points focaux",
+    "title": "Nos points focaux régionaux",
+    "text": "Dans chaque région, un point focal anime la cellule du Réseau et fait le lien avec les communautés et les autorités locales.",
+    "empty": "La présentation des points focaux sera publiée prochainement.",
+    "of": "Point focal de {{region}}"
+  },
+  "events": {
+    "title": "Agenda",
+    "period": "Période",
+    "upcoming": "À venir",
+    "past": "Passés",
+    "emptyUpcoming": "Aucun événement à venir pour le moment.",
+    "emptyPast": "Aucun événement passé.",
+    "date": "Date",
+    "time": "Horaire",
+    "place": "Lieu",
+    "register": "S'inscrire",
+    "back": "Tout l'agenda"
+  },
+  "associations": {
+    "empty": "Aucune association publiée pour le moment.",
+    "emptyRegion": "Aucune association publiée dans cette région."
+  },
+  "documents": {
+    "filter": "Filtrer par type",
+    "all": "Tous",
+    "download": "Télécharger",
+    "empty": "Aucun document publié pour le moment.",
+    "emptyType": "Aucun document de ce type.",
+    "types": {
+      "rapport": "Rapports",
+      "guide": "Guides",
+      "etude": "Études",
+      "outil": "Outils",
+      "presse": "Presse",
+      "autre": "Autres"
+    }
+  },
+  "photos": {
+    "title": "Photos",
+    "count_one": "{{count}} photo",
+    "count_other": "{{count}} photos",
+    "empty": "Aucun album publié pour le moment.",
+    "emptyAlbum": "Cet album ne contient pas encore de photo.",
+    "viewer": "Visionneuse de photos",
+    "enlarge": "Agrandir la photo",
+    "previous": "Photo précédente",
+    "next": "Photo suivante",
+    "back": "Tous les albums"
+  },
+  "videos": {
+    "empty": "Aucune vidéo publiée pour le moment.",
+    "play": "Lire la vidéo",
+    "player": "Lecteur vidéo"
+  },
+  "press": {
+    "coverage": "Revue de presse",
+    "kits": "Documents presse",
+    "contact": "Contact presse",
+    "empty": "Aucun article de presse publié pour le moment.",
+    "read": "Lire l'article",
+    "noContact": "Écrivez-nous depuis la page Contact pour toute demande de la presse."
+  },
+  "membership": {
+    "formTitle": "Inscription partenaire",
+    "required": "Les champs marqués d'un astérisque (*) sont obligatoires.",
+    "noRegion": "Choisir une région",
+    "consent": "J'accepte que le Réseau utilise ces informations pour traiter ma demande.",
+    "organization": "Nom de la structure",
+    "organizationType": "Type de structure",
+    "organizationTypes": {
+      "ong": "ONG / association",
+      "institution": "Institution publique",
+      "bailleur": "Bailleur / fondation",
+      "entreprise": "Entreprise",
+      "media": "Média",
+      "autre": "Autre"
+    },
+    "chooseType": "Choisir un type",
+    "organizationWebsite": "Site internet",
+    "contactName": "Personne à contacter",
+    "partnerMessage": "Votre proposition de partenariat",
+    "partnerMessageHint": "Domaines de collaboration, zone géographique, type de soutien envisagé...",
+    "partnerSuccess": "Merci ! Votre proposition de partenariat est bien envoyée. L'équipe du Réseau vous recontacte rapidement.",
+    "again": "Faire une autre inscription"
+  },
+  "searchPage": {
+    "label": "Rechercher dans le site",
+    "placeholder": "Actualité, projet, document...",
+    "hint": "Saisissez au moins deux caractères.",
+    "count_one": "{{count}} résultat pour « {{q}} »",
+    "count_other": "{{count}} résultats pour « {{q}} »",
+    "empty": "Aucun résultat pour « {{q}} ». Essayez un autre mot.",
+    "types": {
+      "news": "Actualité",
+      "project": "Projet",
+      "domain": "Domaine",
+      "policy": "Politique",
+      "page": "Page",
+      "document": "Document",
+      "event": "Agenda"
+    }
+  },
+  "engagePage": {
+    "partnerPoints": [
+      "Co-construire des projets avec les jeunes",
+      "Soutenir l'action du Réseau dans les 14 régions",
+      "Gagner en visibilité commune"
+    ]
+  }
+}
